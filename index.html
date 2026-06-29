@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrawPad - Unleash Your Creativity</title>
+    <meta name="description" content="DrawPad is the ultimate drawing app for iPad and iPhone. 16 pen types, multi-layer support, symmetry tools, shape snap, timelapse recording and more.">
+    <meta name="apple-itunes-app" content="app-id=6760317949">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667AEB;
+            --primary-dark: #754AA3;
+            --accent: #F59E0B;
+            --bg: #FAFBFF;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --card-bg: #FFFFFF;
+            --gradient: linear-gradient(135deg, #667AEB 0%, #754AA3 100%);
+            --gradient-warm: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+            --radius: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            max-width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 32px;
+            background: rgba(250, 251, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(102, 122, 235, 0.08);
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 30px rgba(102, 122, 235, 0.1);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+        }
+
+        .nav-logo span {
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.btn-primary,
+        .nav-links a.btn-primary:hover {
+            color: #FFFFFF;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 20px rgba(102, 122, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(102, 122, 235, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-dark {
+            background: #000;
+            color: #FFFFFF !important;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-dark i,
+        .btn-dark span {
+            color: #FFFFFF;
+        }
+
+        /* --- VIDEO HERO --- */
+        .video-section {
+            padding: 0;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+        .video-section video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            object-fit: cover;
+            object-position: center;
+            background: var(--bg);
+            -webkit-mask-image: linear-gradient(to bottom,
+                transparent 0%, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(to bottom,
+                transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+        .video-section::before,
+        .video-section::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            height: 100px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .video-section::before {
+            top: 0;
+            background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
+        }
+        .video-section::after {
+            bottom: 0;
+            background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+        }
+        @media (max-width: 768px) {
+            .video-section {
+                aspect-ratio: 4 / 5;
+                margin-top: 0;
+            }
+            .video-section::before,
+            .video-section::after { height: 60px; }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 24px 32px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(102, 122, 235, 0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(117, 74, 163, 0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(102, 122, 235, 0.08);
+            border: 1px solid rgba(102, 122, 235, 0.15);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 32px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #22C55E;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 72px;
+        }
+
+        .hero-image {
+            max-width: 280px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 40px 80px rgba(102, 122, 235, 0.2),
+                        0 16px 40px rgba(0, 0, 0, 0.08);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            right: 10%;
+            height: 40px;
+            background: radial-gradient(ellipse, rgba(102, 122, 235, 0.15) 0%, transparent 70%);
+            filter: blur(10px);
+            animation: shadow-float 6s ease-in-out infinite;
+        }
+
+        @keyframes shadow-float {
+            0%, 100% { transform: scaleX(1); opacity: 1; }
+            50% { transform: scaleX(0.85); opacity: 0.6; }
+        }
+
+        /* STATS */
+        .stats {
+            padding: 40px 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 100px 32px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-header .overline {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 36px;
+            border: 1px solid rgba(102, 122, 235, 0.06);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(102, 122, 235, 0.12);
+            border-color: rgba(102, 122, 235, 0.15);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .icon-purple { background: rgba(102, 122, 235, 0.1); color: #667AEB; }
+        .icon-orange { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+        .icon-green { background: rgba(34, 197, 94, 0.1); color: #22C55E; }
+        .icon-pink { background: rgba(236, 72, 153, 0.1); color: #EC4899; }
+        .icon-blue { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+        .icon-red { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+        .icon-violet { background: rgba(139, 92, 246, 0.1); color: #8B5CF6; }
+
+        /* PEN SHOWCASE */
+        .pen-showcase {
+            padding: 100px 32px;
+            background: linear-gradient(180deg, var(--bg) 0%, #F0F0FF 100%);
+        }
+
+        .pen-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+        }
+
+        .pen-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            border: 1px solid rgba(102, 122, 235, 0.06);
+            transition: all 0.3s;
+        }
+
+        .pen-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(102, 122, 235, 0.1);
+        }
+
+        .pen-item .pen-icon {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pen-item .pen-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* SHOWCASE SECTION */
+        .showcase {
+            padding: 100px 32px;
+        }
+
+        .showcase-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .showcase-text h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .showcase-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .showcase-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .showcase-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .showcase-list li .check {
+            width: 24px;
+            height: 24px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #22C55E;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .showcase-visual {
+            background: var(--gradient);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-visual::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            top: -60px;
+            right: -60px;
+        }
+
+        .showcase-visual::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            bottom: -40px;
+            left: -40px;
+        }
+
+        .showcase-visual .big-icon {
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15));
+        }
+
+        /* photo-filled showcase visuals */
+        .showcase-visual.has-photo {
+            padding: 0;
+            background: #EEE;
+        }
+
+        .showcase-visual .showcase-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .showcase-visual .feature-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 120px 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--gradient);
+            border-radius: 32px;
+            padding: 80px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card.has-photo {
+            background-image:
+                linear-gradient(135deg, rgba(102, 122, 235, 0.90) 0%, rgba(117, 74, 163, 0.92) 100%),
+                url('https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/cta.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            top: -200px;
+            right: -100px;
+        }
+
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+            bottom: -100px;
+            left: -50px;
+        }
+
+        .cta-card h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.15rem;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card .btn-dark {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 48px 32px;
+            text-align: center;
+            border-top: 1px solid rgba(102, 122, 235, 0.08);
+        }
+
+        footer .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        footer .footer-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        footer .footer-logo span {
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+
+            .hero { padding: 16px 20px 60px; }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-visual {
+                min-height: 260px;
+            }
+
+            .pen-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .cta-card {
+                padding: 48px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pen-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stat-item h3 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <img src="https://static.wixstatic.com/media/7b117f_52fac64640e14e5a967f125c152abda8~mv2.jpg" alt="DrawPad">
+            <span>DrawPad</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pens">Pen Types</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Download</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- VIDEO -->
+<section class="video-section" aria-hidden="true">
+    <video
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="auto">
+        <source src="https://video.wixstatic.com/video/7b117f_f440a2b579a148b792ba4b114f4df209/1080p/mp4/file.mp4" type="video/mp4">
+    </video>
+</section>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>
+        Draw without<br>
+        <span class="gradient-text">boundaries.</span>
+    </h1>
+
+    <div class="hero-badge">
+        <span class="dot"></span>
+        Version 1.5 &mdash; Up to 9-fold radial symmetry &amp; reliable undo
+    </div>
+
+    <p>
+        The creative drawing app for iPad and iPhone. Professional tools, infinite layers,
+        and an intuitive canvas that gets out of your way.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener" class="btn btn-dark">
+            <i class="fa-brands fa-apple" style="font-size: 1.4rem;"></i>
+            <span>Download on App Store</span>
+        </a>
+        <a href="#features" class="btn btn-outline">See Features</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://static.wixstatic.com/media/7b117f_52fac64640e14e5a967f125c152abda8~mv2.jpg" alt="DrawPad App Icon">
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <h3>16</h3>
+            <p>Pen Types</p>
+        </div>
+        <div class="stat-item">
+            <h3>24+</h3>
+            <p>Colours</p>
+        </div>
+        <div class="stat-item">
+            <h3>19</h3>
+            <p>Stencils</p>
+        </div>
+        <div class="stat-item">
+            <h3>&infin;</h3>
+            <p>Layers</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <div class="section-header">
+        <p class="overline">Features</p>
+        <h2>Everything you need to create</h2>
+        <p>Professional-grade tools in a beautifully simple interface that anyone can pick up.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon icon-purple"><i class="fa-solid fa-pen-fancy"></i></div>
+            <h3>16 Pen Types</h3>
+            <p>From fine liner to watercolour, calligraphy to charcoal. Every stroke feels natural with Apple Pencil support.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-orange"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Multi-Layer System</h3>
+            <p>Create, reorder, blend and clip layers. Full opacity control and blending modes for non-destructive editing.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-green"><i class="fa-solid fa-vector-square"></i></div>
+            <h3>Shape Snap</h3>
+            <p>Draw rough shapes and watch them snap to perfect circles, rectangles, triangles, stars and more.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-pink"><i class="fa-solid fa-rainbow"></i></div>
+            <h3>Rainbow Mode</h3>
+            <p>Cycle through the entire colour spectrum as you draw. Every stroke becomes a gradient of pure joy.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-blue"><i class="fa-solid fa-thumbtack"></i></div>
+            <h3>Pin to Canvas</h3>
+            <p>Pin your colour palette, pen picker, or brush controls as floating widgets. Drag them anywhere for instant access.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-red"><i class="fa-solid fa-eye-dropper"></i></div>
+            <h3>Eyedropper Tool</h3>
+            <p>Tap anywhere on your artwork to instantly sample a colour. A magnifying loupe shows exactly what you're picking.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon icon-violet"><i class="fa-solid fa-circle-dot"></i></div>
+            <h3>Timelapse Recording</h3>
+            <p>Record your entire creative process and play it back. Perfect for sharing your art journey on social media.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PEN SHOWCASE -->
+<section class="pen-showcase" id="pens">
+    <div class="section-header">
+        <p class="overline">Pen Types</p>
+        <h2>A tool for every style</h2>
+        <p>16 carefully crafted pen types that cover every artistic need.</p>
+    </div>
+
+    <div class="pen-grid">
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pen"></i></div><div class="pen-name">Pen</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pencil"></i></div><div class="pen-name">Pencil</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-marker"></i></div><div class="pen-name">Marker</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-highlighter"></i></div><div class="pen-name">Highlighter</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pen-ruler"></i></div><div class="pen-name">Fine Liner</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-paintbrush"></i></div><div class="pen-name">Brush Pen</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pen-fancy"></i></div><div class="pen-name">Fountain Pen</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-minus"></i></div><div class="pen-name">Monoline</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-droplet"></i></div><div class="pen-name">Watercolour</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pen-clip"></i></div><div class="pen-name">Crayon</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-smog"></i></div><div class="pen-name">Charcoal</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-signature"></i></div><div class="pen-name">Calligraphy</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-circle"></i></div><div class="pen-name">Gel Pen</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pen-to-square"></i></div><div class="pen-name">Felt Tip</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-pencil" style="opacity: 0.6;"></i></div><div class="pen-name">Sketch</div></div>
+        <div class="pen-item"><div class="pen-icon"><i class="fa-solid fa-ellipsis"></i></div><div class="pen-name">Dotted</div></div>
+    </div>
+</section>
+
+<!-- TOOLS SHOWCASE -->
+<section class="showcase" id="tools">
+    <div class="showcase-grid">
+        <div class="showcase-text">
+            <h3>Symmetry &amp; precision tools</h3>
+            <p>Create perfectly balanced artwork with built-in symmetry guides. Choose from vertical, horizontal, both axes, or radial symmetry with configurable line counts.</p>
+            <ul class="showcase-list">
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Vertical &amp; horizontal mirroring</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Radial symmetry (mandalas)</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Smart shape snapping</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Selection &amp; transform tools</li>
+            </ul>
+        </div>
+        <div class="showcase-visual has-photo">
+            <img class="showcase-photo" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/symmetry.jpg" alt="iPad showing a colourful symmetrical mandala drawn in DrawPad" loading="lazy">
+            <div class="feature-badge"><i class="fa-solid fa-bullseye"></i></div>
+        </div>
+    </div>
+</section>
+
+<section class="showcase">
+    <div class="showcase-grid" style="direction: rtl;">
+        <div class="showcase-text" style="direction: ltr;">
+            <h3>Stickers, stencils &amp; templates</h3>
+            <p>Jump-start your creativity with a built-in library of 48 emoji stickers, 19 shape stencils, and photo-based colouring templates.</p>
+            <ul class="showcase-list">
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> 48 draggable emoji stickers</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> 19 shape stencils (heart, star, cloud...)</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Import photos as colouring templates</li>
+                <li><span class="check"><i class="fa-solid fa-check"></i></span> Export as PNG, JPEG, or share directly</li>
+            </ul>
+        </div>
+        <div class="showcase-visual has-photo" style="direction: ltr;">
+            <img class="showcase-photo" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/stickers.jpg" alt="iPad showing playful stickers and shapes surrounded by colouring pencils" loading="lazy">
+            <div class="feature-badge"><i class="fa-solid fa-shapes"></i></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="cta-card has-photo">
+        <h2>Start creating today</h2>
+        <p>Download DrawPad for free and turn your ideas into art.</p>
+        <a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener" class="btn btn-dark">
+            <i class="fa-brands fa-apple" style="font-size: 1.4rem;"></i>
+            <span>Download on App Store</span>
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">
+        <img src="https://static.wixstatic.com/media/7b117f_52fac64640e14e5a967f125c152abda8~mv2.jpg" alt="DrawPad">
+        <span>DrawPad</span>
+    </div>
+    <p>&copy; 2026 DrawPad. Available on <a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener">App Store</a>.</p>
+</footer>
+
+<script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .pen-item, .stat-item, .showcase-grid').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Stagger animation for grids
+    document.querySelectorAll('.features-grid, .pen-grid, .stats-grid').forEach(grid => {
+        const children = grid.children;
+        Array.from(children).forEach((child, i) => {
+            child.style.transitionDelay = `${i * 0.06}s`;
+        });
+    });
+</script>
+
+</body>
+</html>
