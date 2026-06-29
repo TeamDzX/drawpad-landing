@@ -807,6 +807,64 @@
                 font-size: 1.6rem;
             }
         }
+
+        /* Content packs gallery */
+        .packs { padding: 100px 24px; background: var(--bg); }
+        .pack-grid {
+            max-width: 1100px;
+            margin: 56px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .pack-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .pack-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(102, 122, 235, 0.18);
+        }
+        .pack-cover {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #fff;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.06);
+        }
+        .pack-info { padding: 16px 18px 20px; }
+        .pack-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            background: rgba(102, 122, 235, 0.1);
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+        .pack-info h3 { font-size: 1.1rem; margin: 0 0 4px; color: var(--text); }
+        .pack-info p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+        .packs-note {
+            max-width: 640px;
+            margin: 40px auto 0;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .packs-note i { color: var(--primary); margin-right: 6px; }
+        @media (max-width: 900px) {
+            .pack-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .pack-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -815,12 +873,13 @@
 <nav id="nav">
     <div class="nav-inner">
         <a href="#" class="nav-logo">
-            <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon.png" alt="DrawPad">
+            <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon-v4.png" alt="DrawPad">
             <span>DrawPad</span>
         </a>
         <ul class="nav-links">
             <li><a href="#features">Features</a></li>
             <li><a href="#pens">Pen Types</a></li>
+            <li><a href="#packs">Packs</a></li>
             <li><a href="#tools">Tools</a></li>
             <li><a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Download</a></li>
         </ul>
@@ -868,7 +927,7 @@
     </div>
 
     <div class="hero-image">
-        <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon.png" alt="DrawPad App Icon">
+        <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon-v4.png" alt="DrawPad App Icon">
     </div>
 </section>
 
@@ -975,6 +1034,52 @@
     </div>
 </section>
 
+<!-- CONTENT PACKS -->
+<section class="packs" id="packs">
+    <div class="section-header">
+        <p class="overline">Content Packs</p>
+        <h2>Coloring pages &amp; mandalas</h2>
+        <p>Themed packs of hand-tuned line art, made for DrawPad. Unlock them right inside the app and color them in with every brush and tool.</p>
+    </div>
+
+    <div class="pack-grid">
+        <div class="pack-card">
+            <img class="pack-cover" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/pack-coloring-animals.jpg" alt="Line-art lion coloring page from the Animal Friends pack" loading="lazy">
+            <div class="pack-info">
+                <span class="pack-tag">Coloring</span>
+                <h3>Animal Friends</h3>
+                <p>8 friendly animals to color</p>
+            </div>
+        </div>
+        <div class="pack-card">
+            <img class="pack-cover" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/pack-coloring-vehicles.jpg" alt="Line-art car coloring page from the Things That Go pack" loading="lazy">
+            <div class="pack-info">
+                <span class="pack-tag">Coloring</span>
+                <h3>Things That Go</h3>
+                <p>8 vehicles to color</p>
+            </div>
+        </div>
+        <div class="pack-card">
+            <img class="pack-cover" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/pack-mandala-starter.jpg" alt="Symmetric floral mandala line art from the Starter Mandalas pack" loading="lazy">
+            <div class="pack-info">
+                <span class="pack-tag">Mandala</span>
+                <h3>Starter Mandalas</h3>
+                <p>8 classic mandalas</p>
+            </div>
+        </div>
+        <div class="pack-card">
+            <img class="pack-cover" src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-landing@main/images/pack-mandala-ocean.jpg" alt="Ocean-themed mandala line art from the Ocean Mandalas pack" loading="lazy">
+            <div class="pack-info">
+                <span class="pack-tag">Mandala</span>
+                <h3>Ocean Mandalas</h3>
+                <p>8 sea-themed mandalas</p>
+            </div>
+        </div>
+    </div>
+
+    <p class="packs-note"><i class="fa-solid fa-circle-info"></i>Packs are unlocked with a one-time purchase inside DrawPad. New packs added regularly.</p>
+</section>
+
 <!-- TOOLS SHOWCASE -->
 <section class="showcase" id="tools">
     <div class="showcase-grid">
@@ -1029,7 +1134,7 @@
 <!-- FOOTER -->
 <footer>
     <div class="footer-logo">
-        <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon.png" alt="DrawPad">
+        <img src="https://cdn.jsdelivr.net/gh/TeamDzX/drawpad-assets@main/icon/app-icon-v4.png" alt="DrawPad">
         <span>DrawPad</span>
     </div>
     <p>&copy; 2026 DrawPad. Available on <a href="https://apps.apple.com/app/id6760317949" target="_blank" rel="noopener">App Store</a>.</p>
